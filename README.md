@@ -49,25 +49,66 @@ Ten sections, of which two carry most of the value:
 
 ## Install
 
-In Lovable: **Settings → Skills → Add → Import from GitHub**, then paste the URL of the
-`audit-briefing` directory in this repository.
+The skill needs one thing to be worth running: **the agent must be able to read your
+project.** Everything below is a way of arranging that.
 
-Adding a skill from Settings is free. Running it costs one normal chat message.
+### Lovable
+
+**Settings → Skills → Add → Import from GitHub**, then paste:
+
+```
+https://github.com/HDT-Systems-GmbH/vibe-code-audit-skills/tree/main/audit-briefing
+```
+
+Adding from Settings is free. Running it costs one normal chat message.
+Then open your project and type `/audit-briefing`.
+
+### Claude Code
+
+Clone the skill into your personal skills folder — available in every project:
+
+```bash
+git clone https://github.com/HDT-Systems-GmbH/vibe-code-audit-skills.git /tmp/vcas
+mkdir -p ~/.claude/skills
+cp -R /tmp/vcas/audit-briefing ~/.claude/skills/
+```
+
+No restart needed. Open your project and type `/audit-briefing`.
+
+For a project-only install, use `.claude/skills/` in the repository instead.
+
+### Cursor, Windsurf, and anything else that reads your code
+
+No installation. Copy [`paste-prompt.md`](paste-prompt.md) and send it in the chat with
+your project open. Same instructions, same result.
+
+### Claude on the web
+
+Custom skills on claude.ai require a **Pro, Max, Team, or Enterprise plan with code
+execution enabled** — they cannot be uploaded on a free account. Upload the skill folder
+as a ZIP under **Customize → Skills**.
+
+Note that Claude on the web only sees your code if you connect the repository. Without
+that, this skill has nothing to read and the interview-only version is the better tool —
+ask HDT Systems for it.
 
 ## Run
 
-Open the project and type:
-
-```
-/audit-briefing
-```
-
-Or just ask for it in your own words — "prepare this app for a security audit", or the
-same in German. Takes about 10 minutes of questions.
+Type `/audit-briefing`, or just ask in your own words: *"prepare this app for a security
+audit"*. About 10 minutes of questions.
 
 ## Language
 
 The skill mirrors whatever language you write in. Ask in German, get a German briefing.
+
+## Paste-Version
+
+`paste-prompt.md` is generated from `SKILL.md` — never edit it by hand. After changing
+the skill, regenerate:
+
+```bash
+./build-paste-prompt.sh
+```
 
 ## Licence
 
